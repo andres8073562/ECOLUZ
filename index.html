@@ -3,57 +3,1017 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ecoluz</title>
-  <link rel="stylesheet" href="ECOLUZ/style.css">
+  <title>EcoLuz | Respira conciencia. Transforma tus espacios.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #1f4b32;
+      --forest-dark: #143623;
+      --leaf: #4a8248;
+      --leaf-bright: #67a832;
+      --bg-base: #f7faf4;
+      --bg-soft: #eef5ea;
+      --bg-mint: #dcebd6;
+      --green-section: #41704a;
+      --ink: #1e3125;
+      --muted: #4f6156;
+      --white: #ffffff;
+      --border-soft: #d5e5d0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-base);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Lienzo de decoraciones botánicas y manchas acuarela de fondo */
+    .botanical-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .watercolor-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.45;
+    }
+
+    .blob-1 {
+      width: 480px;
+      height: 480px;
+      background: #cfe3c4;
+      top: -80px;
+      right: -120px;
+    }
+
+    .blob-2 {
+      width: 420px;
+      height: 420px;
+      background: #d7e7cd;
+      top: 42%;
+      left: -140px;
+    }
+
+    .blob-3 {
+      width: 520px;
+      height: 520px;
+      background: #c5dcb8;
+      bottom: 8%;
+      right: -140px;
+    }
+
+    .leaf-art {
+      position: absolute;
+      color: #6b8e63;
+      opacity: 0.34;
+    }
+
+    .leaf-top-right {
+      top: 75px;
+      right: -25px;
+      width: 240px;
+      height: auto;
+    }
+
+    .leaf-mid-left {
+      top: 230px;
+      left: -30px;
+      width: 210px;
+      height: auto;
+    }
+
+    .leaf-lower-left {
+      top: 610px;
+      left: -20px;
+      width: 230px;
+      height: auto;
+      opacity: 0.42;
+    }
+
+    .leaf-bottom-right {
+      bottom: 240px;
+      right: -25px;
+      width: 230px;
+      height: auto;
+    }
+
+    /* Asegurar que el contenido esté sobre las decoraciones */
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Barra superior */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      min-height: 76px;
+      padding: 12px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(247, 250, 244, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: 0 3px 10px rgba(20, 54, 35, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 2px;
+    }
+
+    .brand-badge svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .logo-text {
+      font-family: "Manrope", "DM Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+      letter-spacing: -0.04em;
+      color: var(--forest);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 32px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--leaf);
+    }
+
+    .btn-follow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--forest);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 24px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 4px 12px rgba(31, 75, 50, 0.18);
+    }
+
+    .btn-follow:hover {
+      background: var(--forest-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(40px, 5.5vw, 76px) 6% clamp(48px, 6vw, 72px);
+    }
+
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--bg-mint);
+      color: var(--forest);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-family: "Manrope", "DM Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin: 0 0 10px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Manrope", "DM Sans", sans-serif;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 5.2vw, 3.9rem);
+      line-height: 1.07;
+      letter-spacing: -0.04em;
+      color: var(--forest);
+      margin-bottom: 20px;
+    }
+
+    h1 .highlight {
+      color: var(--leaf);
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.4vw, 1.08rem);
+      color: var(--ink);
+      max-width: 560px;
+      margin: 0 0 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--forest);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 15px 26px;
+      border-radius: 999px;
+      text-align: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 6px 18px rgba(31, 75, 50, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 15px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      text-align: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 4px 12px rgba(20, 54, 35, 0.05);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-soft);
+      transform: translateY(-2px);
+    }
+
+    .hero-figure {
+      margin: 0;
+      position: relative;
+      width: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(20, 54, 35, 0.14);
+      background: #e9eee7;
+      border: 4px solid var(--white);
+    }
+
+    .hero-figure img {
+      width: 100%;
+      height: clamp(360px, 50vw, 520px);
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-badge {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      width: fit-content;
+      max-width: calc(100% - 36px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      color: var(--forest);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Secciones */
+    .section-flow {
+      padding: clamp(48px, 6vw, 76px) 6%;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      color: var(--forest);
+      margin-bottom: 16px;
+    }
+
+    .body-copy {
+      font-size: clamp(0.98rem, 1.35vw, 1.06rem);
+      color: var(--ink);
+      margin: 0;
+      max-width: 620px;
+    }
+
+    /* Caja de cita */
+    .quote-box {
+      margin: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--leaf);
+      border-radius: 20px;
+      padding: 32px;
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--ink);
+      box-shadow: 0 12px 30px rgba(20, 54, 35, 0.06);
+    }
+
+    /* Tarjetas de pilares con íconos */
+    .mini-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .pillar-item {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 10px 26px rgba(20, 54, 35, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .pillar-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(20, 54, 35, 0.09);
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      color: var(--leaf);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .pillar-item strong {
+      display: block;
+      font-family: "Manrope", "DM Sans", sans-serif;
+      font-size: 1.05rem;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .pillar-item span {
+      display: block;
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Tarjetas numeradas */
+    .section-header-wide {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .problem-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .problem-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 10px 26px rgba(20, 54, 35, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--leaf);
+    }
+
+    .problem-num {
+      font-family: "Manrope", "DM Sans", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--forest);
+      background: var(--bg-mint);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .problem-card h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+
+    .problem-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Sección verde de materiales */
+    .section-green {
+      padding: clamp(60px, 7.5vw, 92px) 6%;
+      background: linear-gradient(135deg, #2d563c 0%, var(--green-section) 50%, #1c3d29 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-green .eyebrow {
+      color: #c5e3c7;
+    }
+
+    .section-green h2 {
+      color: var(--white);
+    }
+
+    .section-green .body-copy {
+      color: #e9f3ea;
+    }
+
+    .materials-grid {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .materials-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 32px;
+      backdrop-filter: blur(8px);
+    }
+
+    .materials-box h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .materials-list {
+      margin: 0 0 22px;
+      padding-left: 20px;
+      color: #f2f9f2;
+    }
+
+    .materials-list li {
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+
+    .materials-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #cde3ce;
+      font-style: italic;
+    }
+
+    .closing-block {
+      background: rgba(16, 44, 28, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .closing-block h3 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    /* Pie de página con llamado a Instagram */
+    footer {
+      background: var(--forest-dark);
+      color: #d3e5cf;
+      text-align: center;
+      padding: clamp(48px, 6vw, 72px) 20px;
+    }
+
+    .footer-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    footer h2 {
+      color: var(--white);
+      font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+      margin-bottom: 14px;
+    }
+
+    .footer-desc {
+      margin: 0 auto 26px;
+      font-size: 1rem;
+      color: #d3e5cf;
+      line-height: 1.65;
+    }
+
+    .btn-footer-ig {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--white);
+      color: var(--forest-dark);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 15px 28px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-footer-ig:hover {
+      background: var(--bg-mint);
+      transform: translateY(-2px);
+    }
+
+    .footer-brand {
+      margin-top: 38px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand strong {
+      font-family: "Manrope", "DM Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: var(--white);
+      display: block;
+    }
+
+    .footer-brand p {
+      margin: 6px 0 0;
+      font-size: 0.94rem;
+    }
+
+    /* Tablets pequeñas (>= 600px) */
+    @media (min-width: 600px) {
+      .hero-actions {
+        flex-direction: row;
+        max-width: none;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: auto;
+      }
+
+      .mini-pillars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .problem-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Escritorio (>= 880px) */
+    @media (min-width: 880px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 56px;
+      }
+
+      .split-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 52px;
+      }
+
+      .problem-cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .materials-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: stretch;
+      }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Decoraciones botánicas y manchas acuarela estilo ejemplo -->
+  <div class="botanical-canvas" aria-hidden="true">
+    <div class="watercolor-blob blob-1"></div>
+    <div class="watercolor-blob blob-2"></div>
+    <div class="watercolor-blob blob-3"></div>
+
+    <!-- Rama derecha superior -->
+    <svg class="leaf-art leaf-top-right" viewBox="0 0 220 260" fill="none">
+      <path d="M210 15C150 55 95 120 45 210" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M168 48C135 28 102 36 88 64C118 76 148 68 168 48Z" fill="#dcead5" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M168 48C136 52 110 58 88 64" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M135 88C165 86 192 104 198 134C168 138 144 120 135 88Z" fill="#dcead5" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M135 88C158 104 178 118 198 134" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M105 130C70 112 36 122 24 152C56 164 88 154 105 130Z" fill="#dcead5" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M105 130C74 136 48 144 24 152" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M80 168C112 168 138 186 144 218C114 220 90 202 80 168Z" fill="#dcead5" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M80 168C104 184 124 200 144 218" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+
+    <!-- Rama izquierda media-alta -->
+    <svg class="leaf-art leaf-mid-left" viewBox="0 0 210 220" fill="none">
+      <path d="M-10 35C45 65 95 105 135 165" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M35 62C65 38 102 42 122 68C94 86 60 82 35 62Z" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M35 62C68 62 96 64 122 68" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M72 95C66 130 42 154 12 158C16 126 40 102 72 95Z" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M72 95C52 118 32 138 12 158" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M104 128C136 112 172 120 188 148C158 162 124 154 104 128Z" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M104 128C134 134 162 140 188 148" stroke="currentColor" stroke-width="1.1"/>
+    </svg>
+
+    <!-- Rama izquierda inferior con hojas rellenas verde salvia -->
+    <svg class="leaf-art leaf-lower-left" viewBox="0 0 230 250" fill="none">
+      <path d="M-15 220C45 170 95 115 140 40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M32 180C22 142 42 108 78 98C88 134 68 168 32 180Z" fill="#c7d8bc" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M32 180C48 150 62 124 78 98" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M68 140C106 136 138 156 146 190C110 196 78 176 68 140Z" fill="#c7d8bc" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M68 140C96 158 122 174 146 190" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M102 96C94 60 114 28 148 18C156 54 136 86 102 96Z" fill="#c7d8bc" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M102 96C118 68 132 44 148 18" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+
+    <!-- Rama derecha inferior -->
+    <svg class="leaf-art leaf-bottom-right" viewBox="0 0 220 240" fill="none">
+      <path d="M225 200C165 160 115 110 75 40" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M175 165C142 178 108 166 94 138C124 124 158 136 175 165Z" fill="#dcead5" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M138 122C146 88 172 66 202 64C194 96 168 118 138 122Z" fill="#dcead5" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M106 82C72 90 42 74 32 44C64 36 94 52 106 82Z" fill="#dcead5" stroke="currentColor" stroke-width="1.5"/>
+    </svg>
+  </div>
+
   <header class="topbar">
-    <a class="logo" href="#">Eco<span>luz</span></a>
-    <nav>
-      <a href="#proyecto">El proyecto</a>
-      <a href="#beneficios">Beneficios</a>
+    <a class="brand" href="#">
+      <!-- Logo circular de EcoLuz con fondo blanco -->
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="57" fill="#ffffff"/>
+          <circle cx="60" cy="60" r="52" stroke="#1f6e32" stroke-width="3"/>
+          <circle cx="60" cy="60" r="46" stroke="#46963c" stroke-width="1.8"/>
+          <!-- Hoja izquierda -->
+          <path d="M58 68C36 64 28 42 35 23C54 27 64 46 58 68Z" fill="#6ab032"/>
+          <!-- Hoja derecha -->
+          <path d="M61 68C61 48 73 33 90 31C92 50 80 66 61 68Z" fill="#76bc38"/>
+          <!-- Texto EcoLuz dentro del sello -->
+          <text x="60" y="90" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">
+            <tspan fill="#165928">Eco</tspan><tspan fill="#6ab032">Luz</tspan>
+          </text>
+        </svg>
+      </span>
+      <span class="logo-text">EcoLuz</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#propuesta">Propuesta</a>
+      <a href="#origen">Origen</a>
+      <a href="#problematica">Problemática</a>
       <a href="#materiales">Materiales</a>
     </nav>
-    <a class="btn small" href="#proyecto">Conócenos</a>
+
+    <a
+      class="btn-follow"
+      href="https://www.instagram.com/ecoluz.co?cnvx=MXJmcG9jMzBxem02ZQ%3D%3D"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Síguenos
+    </a>
   </header>
 
   <main>
-    <section class="hero" id="proyecto">
-      <div>
-        <p class="tag">Una idea que cuida el planeta</p>
-        <h1>Transformamos residuos en <em>nuevas oportunidades.</em></h1>
-        <p class="lead">
-          Ecoluz propone reutilizar materiales cotidianos para crear soluciones
-          más sostenibles y darles una segunda vida.
-        </p>
-        <a class="btn" href="#beneficios">Conoce el proyecto</a>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div>
+          <span class="pill">Una idea que inspira cambio</span>
+          <h1>
+            Respira conciencia.<br>
+            <span class="highlight">Transforma tus</span><br>
+            <span class="highlight">espacios.</span>
+          </h1>
+          <p class="hero-lead">
+            En EcoLuz creemos que las pequeñas acciones pueden aportar a un entorno más
+            limpio. Creamos una propuesta que da un nuevo uso a materiales reutilizables y
+            promueve el cuidado del ambiente.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn-primary"
+              href="https://www.instagram.com/ecoluz.co?cnvx=MXJmcG9jMzBxem02ZQ%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Conoce EcoLuz en Instagram ↗
+            </a>
+            <a class="btn-secondary" href="#propuesta">
+              Descubre el proyecto
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <!-- Guarda tu foto en la misma carpeta con el nombre prototipo-ecoluz.png -->
+          <img
+            src="/storage/prototipo-ecoluz.png"
+            alt="Prototipo EcoLuz construido con botellas PET reutilizadas y planta"
+          >
+          <figcaption class="hero-badge">
+            Nuestro prototipo EcoLuz 
+          </figcaption>
+        </figure>
       </div>
-
-      <figure>
-        <img src="botella-ecologica.jpg" alt="Proyecto de reutilización con una botella">
-        <figcaption>Reutilizar también es cuidar.</figcaption>
-      </figure>
     </section>
 
-    <section id="beneficios">
-      <p class="tag">El impacto</p>
-      <h2>Pequeñas acciones, grandes cambios</h2>
-      <p class="copy">
-        Reducir, reutilizar y aprovechar los materiales ayuda a disminuir los
-        residuos y a construir hábitos más responsables.
-      </p>
+    <section class="section-flow" id="propuesta">
+      <div class="container split-grid">
+        <div>
+          <p class="eyebrow">Conoce nuestra propuesta</p>
+          <h2>¿Qué es EcoLuz?</h2>
+          <p class="body-copy">
+            EcoLuz es una propuesta ecológica enfocada en el aprovechamiento de materiales
+            reutilizables y en el cuidado de los espacios. A través de nuestro prototipo,
+            buscamos mostrar cómo la creatividad puede convertir elementos cotidianos en una
+            iniciativa con propósito ambiental.
+          </p>
+        </div>
+
+        <blockquote class="quote-box">
+          “Darle una nueva oportunidad a los materiales también es una forma de empezar
+          a transformar nuestro entorno”.
+        </blockquote>
+      </div>
     </section>
 
-    <section class="materials" id="materiales">
-      <p class="tag">Ecoluz</p>
-      <h2>Un futuro más consciente empieza hoy</h2>
-      <p class="copy">Dale una segunda vida a lo que ya tienes.</p>
+    <section class="section-flow" id="origen">
+      <div class="container split-grid">
+        <div>
+          <p class="eyebrow">De una idea a un prototipo</p>
+          <h2>¿Cómo nace EcoLuz?</h2>
+          <p class="body-copy">
+            EcoLuz nace de la intención de crear una alternativa que conecte la
+            reutilización de materiales con la conciencia ambiental. La idea toma forma en un
+            prototipo construido con elementos que pueden tener una segunda vida, invitándonos
+            a reflexionar sobre cómo aprovechamos los recursos y cómo cuidamos los lugares
+            donde vivimos.
+          </p>
+        </div>
+
+        <div class="mini-pillars">
+          <div class="pillar-item">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </span>
+            <strong>Segunda vida útil</strong>
+            <span>Transformación creativa de botellas PET y envases cotidianos.</span>
+          </div>
+
+          <div class="pillar-item">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 20h10"/>
+                <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+                <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+                <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+              </svg>
+            </span>
+            <strong>Integración natural</strong>
+            <span>Elementos filtrantes y vegetación viva en una sola estructura.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-flow" id="problematica">
+      <div class="container">
+        <div class="section-header-wide">
+          <p class="eyebrow">El propósito detrás del proyecto</p>
+          <h2>¿Qué problemática buscamos abordar?</h2>
+          <p class="body-copy">
+            El proyecto pone atención en dos retos cotidianos: el desperdicio de materiales
+            que pueden reutilizarse y la importancia de mantener ambientes más limpios y
+            agradables. EcoLuz busca aportar a la conversación ambiental desde una propuesta
+            creativa y consciente.
+          </p>
+        </div>
+
+        <div class="problem-cards">
+          <article class="problem-card">
+            <div class="problem-num">01</div>
+            <h3>Residuos plásticos</h3>
+            <p>
+              Promovemos el aprovechamiento de botellas plásticas mediante su reutilización
+              en el prototipo.
+            </p>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-num">02</div>
+            <h3>Conciencia ambiental</h3>
+            <p>
+              Invitamos a pensar en nuevas formas de aprovechar los materiales y reducir el
+              desperdicio.
+            </p>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-num">03</div>
+            <h3>Cuidado de los espacios</h3>
+            <p>
+              Impulsamos el interés por conservar espacios limpios y agradables para quienes
+              los habitan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-green" id="materiales">
+      <div class="container">
+        <div class="section-header-wide">
+          <p class="eyebrow">Diseño con propósito</p>
+          <h2>¿Qué utilizamos para hacerlo?</h2>
+          <p class="body-copy">
+            El prototipo EcoLuz combina materiales reutilizados, elementos naturales y
+            componentes filtrantes distribuidos en su estructura.
+          </p>
+        </div>
+
+        <div class="materials-grid">
+          <div class="materials-box">
+            <h3>Elementos visibles del prototipo</h3>
+            <ul class="materials-list">
+              <li>Botellas PET reutilizadas, que forman la estructura del prototipo.</li>
+              <li>Carbón activado.</li>
+              <li>Algodón.</li>
+              <li>Piedras de río.</li>
+              <li>Arena.</li>
+              <li>Planta pothos.</li>
+              <li>Tapas y uniones para conectar sus partes.</li>
+            </ul>
+            <p class="materials-note"></p>
+          </div>
+
+          <div class="closing-block">
+            <h3>Reutilizar también es crear</h3>
+            <p class="body-copy">
+              La estructura de botellas PET permite organizar los materiales que forman parte del
+              prototipo: carbón activado, algodón, piedras de río, arena y una planta pothos
+              . Así, EcoLuz presenta una propuesta que integra reutilización y
+              elementos naturales. El desempeño de filtración debe validarse mediante pruebas
+              antes de atribuirle una eficacia específica.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <strong>Ecoluz</strong>
-    <p>Ideas sostenibles para un mundo mejor.</p>
+    <div class="footer-inner">
+      <h2>La conciencia ambiental también se comparte.</h2>
+      <p class="footer-desc">
+        Conoce más sobre EcoLuz, acompaña nuestro proyecto y descubre nuestras novedades en
+        redes sociales.
+      </p>
+      <a
+        class="btn-footer-ig"
+        href="https://www.instagram.com/ecoluz.co?cnvx=MXJmcG9jMzBxem02ZQ%3D%3D"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Visita @ecoluz.co en Instagram ↗
+      </a>
+
+  
+    </div>
   </footer>
 </body>
 </html>
